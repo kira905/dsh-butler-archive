@@ -1,6 +1,6 @@
 {
   "name": "@kira905/dsh-butler-archive",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "DSH web plugin: browse, preview, restore and delete sessions that were physically moved out of the sessions directory (archived sessions). Zero runtime dependencies.",
   "keywords": [
     "dsh",
@@ -18,9 +18,15 @@
     "./config": "./lib/config.js",
     "./package.json": "./package.json"
   },
+  "scripts": {
+    "test": "node scripts/test-fail-soft.mjs && node scripts/test-archive-resume.mjs && node scripts/test-archive-duplicate.mjs && node scripts/test-archive-concurrency.mjs && node scripts/test-e2e.mjs",
+    "test:fail-soft": "node scripts/test-fail-soft.mjs"
+  },
   "files": [
     "lib",
     "bin",
+    "scripts/_fixture-support.mjs",
+    "scripts/test-*.mjs",
     "cordis.patch.yml",
     "cordis.patch.yml.example",
     "examples",

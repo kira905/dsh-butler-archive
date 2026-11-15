@@ -4,6 +4,24 @@
 > 版本号规则见 [`docs/RELEASING.md`](docs/RELEASING.md) §1；当前处于 **0.x**（MINOR 位可承载破坏性变更，但必须显式标注 `Breaking`）。
 > 倒序排列：最新在最上。
 
+## [0.5.2] - 2026-11-09
+
+### 修复（使用者可见）
+
+- **宿主 API 变了不再拖崩 profile**：插件启动时先探测用到的宿主 API（`webServer.register`，
+  或旧线的 `server.register`），缺了就打一行
+  `[@kira905/dsh-butler-archive] 宿主缺 <API>（版本可能不匹配），本插件已跳过，不影响其它插件`，
+  然后整插件 no-op（不注册路由、不起自动归档定时器）。此前是直接抛 `no web server service found`
+  ⇒ 异常顺着插件加载链把**整个 profile** 拖下来，比"版本不匹配"严重得多。
+- **客户端同样软着陆**：设置分栏注册前的 `ctx.effect` / `ctx.locale.register` / 两套 settings-section API
+  任一缺失 ⇒ 一行 warn + no-op，不再抛 `no usable settings-section API found`。
+
+### 影响面
+
+宿主 API 齐全时行为与 0.5.1 完全一致（原有 94 条测试全绿，新增 `scripts/test-fail-soft.mjs` 23 条）。
+只有在宿主改名/移除 API 时才看得出差别：从「整个 profile 起不来」变成「本插件不出现 + 一行日志」。
+**无需迁移动作**。
+
 ## [0.5.1] - 2026-11-06
 
 ### 变更（使用者可见）
