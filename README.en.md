@@ -115,7 +115,7 @@ Routes A/B/C below are the three manual variants; after those you still need the
 **A — declare a dependency** in `profiles/<name>/package.json`:
 
 ```jsonc
-{ "dependencies": { "@kira905/dsh-butler-archive": "^0.3.5" } }
+{ "dependencies": { "@kira905/dsh-butler-archive": "^0.5.2" } }
 ```
 
 and install it with whatever command you normally use for that profile.
@@ -215,13 +215,13 @@ unreachable — it never guesses. Cookie: put the base64 signing key in `DSH_RPC
 
 ## Compatibility
 
-`package.json` declares `"@deepseek-ai/dsh": ">=0.2.0-rc.2 <0.3.0"` (optional peer).
+`package.json` declares `engines: { "node": ">=20", "dsh": ">=0.2.0" }` and **no `peerDependencies`** (the peer range was removed in 0.5.1: the host provides the main package and the plugin imports no host runtime symbols).
 
 | DSH host | Status | Notes |
 |---|---|---|
-| **`0.2.0-rc.2`** | ✅ **Measured end-to-end (2026-10-16)** | **The baseline of the range this version declares in `peerDependencies`**: installed and exercised for real on an isolated instance (separate data root + port 3090, host `0.2.0-rc.2`) — `scripts/verify-live.mjs` ran **26 checks, all PASS** against the live instance (real HTTP routes `list` / `detail` / `restore` / `delete` + real on-disk side effects + fixture self-cleanup); the client half `client.js` appears in the plugin resource list of the instance's startup HTML |
-| later `0.2.x` | ⚠️ **Not measured; no promise** | The declared upper bound is `<0.3.0`; cross-minor compatibility is unverified — re-run the script above after upgrading |
-| the `0.1.1-rc.2` – `0.1.5` lines | ⚠️ **Not end-to-end tested** (the declared baseline of `v0.3.2` and earlier) | **This version no longer declares a 0.1.x range**; users still on 0.1.x should stay on `v0.3.2` |
+| **`0.2.0-rc.2`** | ✅ **Measured end-to-end (2026-10-16)** | **The measured baseline** (this version declares no `peerDependencies`; the supported range is `engines.dsh`): installed and exercised for real on an isolated instance (separate data root + port 3090, host `0.2.0-rc.2`) — `scripts/verify-live.mjs` ran **26 checks, all PASS** against the live instance (real HTTP routes `list` / `detail` / `restore` / `delete` + real on-disk side effects + fixture self-cleanup); the client half `client.js` appears in the plugin resource list of the instance's startup HTML |
+| later `0.2.x` | ⚠️ **Not measured; no promise** | No upper bound is declared (`engines.dsh = ">=0.2.0"`); cross-minor compatibility is unverified — re-run the script above after upgrading |
+| the `0.1.1-rc.2` – `0.1.5` lines | ⚠️ **Not end-to-end tested** (the measured baseline of `v0.3.2` and earlier) | **This version declares no `peerDependencies` at all** (the field was removed in 0.5.1); users still on 0.1.x should stay on `v0.3.2` |
 | `< 0.1.1-rc.2` / `>= 0.3.0` | ❌ Untested | The settings-section slot may differ / breaking host changes were not assessed |
 
 **Runtime probing of two APIs.** The client half tries, in order:

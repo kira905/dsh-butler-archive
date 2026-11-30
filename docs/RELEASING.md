@@ -19,7 +19,7 @@
 
 - 当前处于 **0.x**：允许 MINOR 位承载破坏性变更，但**必须在 CHANGELOG 里显式标注 `BREAKING`**，
   并在 README 的兼容性表格里更新支持区间。
-- **主包兼容区间变化 = 至少 MINOR**，且必须同步改 `package.json` 的 `peerDependencies`。
+- **主包兼容区间变化 = 至少 MINOR**，且必须同步改 `package.json` 的 `engines.dsh`（本仓不声明 `peerDependencies`）。
 - 一个版本一个主题。混装多个主题时拆成多次发布。
 - 版本号只增不减；发错了就发下一个补丁版本回退，不重打已发布的 tag。
 
@@ -58,7 +58,7 @@
 - [ ] 在**真实 DSH 实例**上装一次（至少：分栏出现、列表出数、预览、恢复、删除各一次）
 - [ ] **隐私扫描**：仓库里没有本机路径、机器名、用户名、会话内容、凭据；
       `git grep -nE "[A-H]:[\\\\/]"` 只应命中文档里的通用示例
-- [ ] `package.json` 的 `version` 已按第 1 节规则递增；`peerDependencies` 区间与实测一致
+- [ ] `package.json` 的 `version` 已按第 1 节规则递增；`engines.dsh` 与实测一致（本仓不声明 `peerDependencies`）
 - [ ] **许可变更检查（若本次动了许可）**：许可变更必须**三处齐改**——
       ① 仓根 `LICENSE` 文件（用官方全文，不改写条款文字）
       ② `README.md` 与 `README.en.md` 的 License / 商业授权段（双语一致）

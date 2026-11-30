@@ -262,7 +262,7 @@ dsh plugin --profile web add @kira905/dsh-butler-archive
 ```jsonc
 {
   "dependencies": {
-    "@kira905/dsh-butler-archive": "^0.3.5"
+    "@kira905/dsh-butler-archive": "^0.5.2"
   }
 }
 ```
@@ -400,9 +400,9 @@ grep -n "id:" <DSH_HOME>/profiles/<name>/cordis.patch.yml
 
 | DSH 主包 | 状态 | 说明 |
 |---|---|---|
-| **`0.2.0-rc.2`** | ✅ **已端到端实测（2026-10-16）** | **本版 `peerDependencies` 声明的区间基线**：在隔离实例（独立数据根 + 端口 3090，主包 `0.2.0-rc.2`）上**真装真跑** —— 本仓 `scripts/verify-live.mjs` 对运行中的实例跑 **26 项检查全 PASS**（真实 HTTP 路由 `list` / `detail` / `restore` / `delete` + 真实磁盘副作用 + 夹具自清理）；客户端半 `client.js` 出现在实例启动 HTML 的插件资源清单里 |
-| `0.2.x` 后续版本 | ⚠️ **未实测，不作承诺** | 区间上界写 `<0.3.0`；次版本间是否仍兼容**未验证**，升级请重跑上面的实测脚本 |
-| `0.1.1-rc.2` ~ `0.1.5` 线 | ⚠️ **未端到端实测**（历史版本 `v0.3.2` 及之前的声明基线） | **本版起 `peerDependencies` 不再声明 0.1.x 区间**；仍跑 0.1.x 的用户请用 `v0.3.2` |
+| **`0.2.0-rc.2`** | ✅ **已端到端实测（2026-10-16）** | **实测基线**（本版不声明 `peerDependencies`，支持范围见下方「依赖声明说明」）：在隔离实例（独立数据根 + 端口 3090，主包 `0.2.0-rc.2`）上**真装真跑** —— 本仓 `scripts/verify-live.mjs` 对运行中的实例跑 **26 项检查全 PASS**（真实 HTTP 路由 `list` / `detail` / `restore` / `delete` + 真实磁盘副作用 + 夹具自清理）；客户端半 `client.js` 出现在实例启动 HTML 的插件资源清单里 |
+| `0.2.x` 后续版本 | ⚠️ **未实测，不作承诺** | 无上界声明（`engines.dsh = ">=0.2.0"`）；次版本间是否仍兼容**未验证**，升级请重跑上面的实测脚本 |
+| `0.1.1-rc.2` ~ `0.1.5` 线 | ⚠️ **未端到端实测**（历史版本 `v0.3.2` 及之前的实测基线） | **本版不声明 `peerDependencies`**（该字段 0.5.1 起已整体移除）；仍跑 0.1.x 的用户请用 `v0.3.2` |
 | `< 0.1.1-rc.2` / `>= 0.3.0` | ❌ 未验证 | settings 分栏的 slot 形态可能不同 / 主包破坏性变更未评估 |
 
 > **依赖声明说明（重要）**：`package.json` 的 `dsh.client.inject` 里，
@@ -413,15 +413,13 @@ grep -n "id:" <DSH_HOME>/profiles/<name>/cordis.patch.yml
 > 之所以保留，是因为 0.1.1 线上 `dsh-client-runtime` 确为客户端插件包。
 > 计划在下一版把它们从 `inject` 中移除，仅保留 `dsh-client-ui-settings` 与 `dsh-client-locale`。
 
-`package.json` 里对应声明：
+> **本版不声明 `peerDependencies`。** 0.5.1 起移除了 `@deepseek-ai/dsh` 的 peer 区间：
+> 主包由宿主提供、插件自身不 import 主包任何运行时符号，钉区间只会挡住合法的宿主版本。
+> 支持范围由 `engines` 表达（现读 `package.json`）：
 
 ```json
-"peerDependencies": { "@deepseek-ai/dsh": ">=0.2.0-rc.2 <0.3.0" },
-"peerDependenciesMeta": { "@deepseek-ai/dsh": { "optional": true } }
+"engines": { "node": ">=20", "dsh": ">=0.2.0" }
 ```
-
-（标 `optional` 是因为社区插件的惯例是「主包由宿主提供、不重复安装」，
-而插件自身不 import 主包任何运行时符号。）
 
 ### 双 API 分支（新旧主包都能起）
 
